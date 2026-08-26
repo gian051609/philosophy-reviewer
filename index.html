@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Philosophy G12 Reviewer</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:#080d19;
+ color:#f8fafc;
+ line-height:1.6;
+}
+
+header{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ background:
+ radial-gradient(circle at top,#1e3a5f 0,#0f172a 45%,#080d19 100%);
+}
+
+.hero{
+ max-width:750px;
+ animation:fadeUp 1s ease;
+}
+
+.hero h1{
+ font-size:clamp(48px,12vw,90px);
+ letter-spacing:4px;
+}
+
+.hero h1 span{
+ color:#67e8f9;
+}
+
+.hero p{
+ color:#cbd5e1;
+ margin:8px 0;
+ font-size:17px;
+}
+
+.btn{
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 28px;
+ border-radius:50px;
+ background:#67e8f9;
+ color:#06121c;
+ text-decoration:none;
+ font-weight:bold;
+ box-shadow:0 0 25px #67e8f955;
+ transition:.3s;
+}
+
+.btn:hover{
+ transform:translateY(-3px) scale(1.04);
+}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:100;
+ padding:13px 8px;
+ background:#0b1220eF;
+ backdrop-filter:blur(12px);
+ border-bottom:1px solid #26344d;
+ overflow-x:auto;
+ white-space:nowrap;
+ text-align:center;
+}
+
+nav a{
+ color:#cbd5e1;
+ text-decoration:none;
+ font-size:13px;
+ margin:0 8px;
+ transition:.2s;
+}
+
+nav a:hover{
+ color:#67e8f9;
+}
+
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:35px 16px;
+}
+
+section{
+ scroll-margin-top:75px;
+ margin-bottom:50px;
+}
+
+.title{
+ color:#67e8f9;
+ font-size:30px;
+ margin-bottom:20px;
+}
+
+.card{
+ background:#111a2b;
+ border:1px solid #263651;
+ border-radius:18px;
+ padding:22px;
+ margin:15px 0;
+ box-shadow:0 10px 30px #0004;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-2px);
+ border-color:#3d587d;
+}
+
+.card h3{
+ color:#bae6fd;
+ margin-bottom:8px;
+}
+
+.card strong{
+ color:#67e8f9;
+}
+
+.example{
+ margin-top:13px;
+ padding:13px;
+ background:#0a1220;
+ border-left:4px solid #67e8f9;
+ border-radius:8px;
+}
+
+.memory{
+ background:linear-gradient(135deg,#172554,#164e63);
+ padding:22px;
+ border-radius:18px;
+ margin:15px 0;
+ border:1px solid #285e75;
+}
+
+.memory h3{
+ color:#67e8f9;
+ margin-bottom:8px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:10px;
+}
+
+th,td{
+ padding:13px;
+ border:1px solid #334155;
+ text-align:left;
+}
+
+th{
+ color:#67e8f9;
+ background:#0d1524;
+}
+
+.quiz-info{
+ background:#0f1b30;
+ border:1px solid #29415f;
+ padding:18px;
+ border-radius:15px;
+ margin-bottom:20px;
+}
+
+.progress{
+ height:8px;
+ background:#1e293b;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+#progressBar{
+ height:100%;
+ width:0%;
+ background:#67e8f9;
+ transition:.3s;
+}
+
+.question{
+ display:none;
+}
+
+.question.active{
+ display:block;
+ animation:fadeUp .35s ease;
+}
+
+.question h3{
+ margin-bottom:18px;
+ font-size:20px;
+}
+
+.options button{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ background:#18243a;
+ color:#f8fafc;
+ border:1px solid #334866;
+ border-radius:12px;
+ cursor:pointer;
+ text-align:left;
+ font-size:15px;
+ transition:.2s;
+}
+
+.options button:hover{
+ background:#22334f;
+ transform:translateX(3px);
+}
+
+.options button.correct{
+ background:#14532d;
+ border-color:#22c55e;
+}
+
+.options button.wrong{
+ background:#7f1d1d;
+ border-color:#ef4444;
+}
+
+.feedback{
+ margin-top:12px;
+ padding:12px;
+ border-radius:10px;
+ display:none;
+}
+
+.feedback.show{
+ display:block;
+}
+
+.quiz-controls{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+
+.quiz-btn{
+ flex:1;
+ padding:13px;
+ border:0;
+ border-radius:12px;
+ background:#67e8f9;
+ color:#06121c;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.quiz-btn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+#result{
+ display:none;
+ text-align:center;
+ padding:30px 15px;
+}
+
+.score{
+ font-size:50px;
+ font-weight:bold;
+ color:#67e8f9;
+}
+
+.retry{
+ margin-top:20px;
+ padding:13px 25px;
+ border:0;
+ border-radius:30px;
+ background:#67e8f9;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+footer{
+ text-align:center;
+ padding:40px 15px;
+ color:#94a3b8;
+}
+
+@keyframes fadeUp{
+ from{
+  opacity:0;
+  transform:translateY(25px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+@media(max-width:600px){
+ .container{
+  padding:25px 12px;
+ }
+
+ .card{
+  padding:18px;
+ }
+
+ .title{
+  font-size:26px;
+ }
+
+ th,td{
+  font-size:13px;
+  padding:9px;
+ }
+
+ .quiz-controls{
+  flex-direction:column;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="hero">
+  <h1>PHILO <span>G12</span></h1>
+  <p>ULTIMATE PHILOSOPHY REVIEWER</p>
+  <p>Think deeper. Question everything. Reason carefully.</p>
+  <a href="#fact" class="btn">START REVIEWING</a>
+ </div>
+</header>
+
+<nav>
+ <a href="#fact">Fact & Truth</a>
+ <a href="#domains">Domains</a>
+ <a href="#fallacies">Fallacies</a>
+ <a href="#methods">Methods</a>
+ <a href="#philosophy">Philosophy</a>
+ <a href="#branches">Branches</a>
+ <a href="#memory">Memory Hacks</a>
+ <a href="#quiz">20-Item Quiz</a>
+</nav>
+
+<main class="container">
+
+<section id="fact">
+<h2 class="title">1. Fact, Opinion & Truth</h2>
+
+<div class="card">
+<h3>FACT</h3>
+<p>A statement that can be <strong>checked, verified, and supported by evidence.</strong></p>
+<div class="example">
+<strong>Example:</strong> Jose Rizal wrote Noli Me Tangere.
+</div>
+</div>
+
+<div class="card">
+<h3>OPINION</h3>
+<p>A person's <strong>belief, feeling, preference, or judgment.</strong></p>
+<div class="example">
+<strong>Example:</strong> "Philosophy is the best subject."
+</div>
+</div>
+
+<div class="card">
+<h3>TRUTH</h3>
+<p>A statement or proposition that is <strong>consistent with reality.</strong></p>
+<div class="example">
+<strong>Example:</strong> The Earth revolves around the Sun.
+</div>
+</div>
+
+<div class="memory">
+<strong>MEMORY HACK:</strong><br><br>
+FACT = Evidence<br>
+OPINION = Personal view<br>
+TRUTH = Reality
+</div>
+</section>
+
+
+<section id="domains">
+<h2 class="title">2. Domains of Truth</h2>
+
+<div class="card">
+<h3>Scientific Truth</h3>
+<p>Based on <strong>empirical evidence, observation, testing, and experimentation.</strong></p>
+</div>
+
+<div class="card">
+<h3>Social Truth</h3>
+<p>Based on ideas, practices, values, and meanings <strong>accepted or recognized within society.</strong></p>
+</div>
+
+<div class="card">
+<h3>Personal Truth</h3>
+<p>Based on a person's <strong>individual experiences, beliefs, and perspective.</strong></p>
+</div>
+
+<div class="memory">
+<strong>SSP:</strong><br><br>
+Scientific = Evidence<br>
+Social = Society<br>
+Personal = Experience
+</div>
+</section>
+
+
+<section id="fallacies">
+<h2 class="title">3. Fallacies</h2>
+
+<div class="card">
+<h3>Ad Hominem</h3>
+<p>Attacks the <strong>person instead of the argument.</strong></p>
+<div class="example">
+"You are wrong because you're stupid."
+</div>
+</div>
+
+<div class="card">
+<h3>Ad Ignorantiam</h3>
+<p>Claims something is true or false because it has <strong>not been proven otherwise.</strong></p>
+<div class="example">
+>"Nobody proved aliens don't exist, so aliens definitely exist."
+</div>
+</div>
+
+<div class="card">
+<h3>Ad Misericordiam</h3>
+<p>Uses <strong>pity or sympathy</strong> instead of relevant evidence.</p>
+<div class="example">
+>"Please give me a passing grade because I will be sad if I fail."
+</div>
+</div>
+
+<div class="card">
+<h3>Non-Sequitur</h3>
+<p>The conclusion <strong>does not logically follow</strong> from the previous statement.</p>
+<div class="example">
+>"He's good at basketball, therefore he'll be a great scientist."
+</div>
+</div>
+
+<div class="memory">
+<strong>FALLACY HACK:</strong><br><br>
+AH = Attack the person<br>
+AI = Lack of proof<br>
+AM = Appeal to pity<br>
+NS = Doesn't follow logically
+</div>
+</section>
+
+
+<section id="methods">
+<h2 class="title">4. Methods of Philosophizing</h2>
+
+<div class="card">
+<h3>Socratic Method</h3>
+<p>Uses <strong>continuous questioning</strong> to examine beliefs, assumptions, and ideas.</p>
+<div class="example">
+Question → Examine → Clarify → Deeper Understanding
+</div>
+</div>
+
+<div class="card">
+<h3>Dialectic Method</h3>
+<p>Uses <strong>opposing viewpoints and arguments</strong> to examine an issue.</p>
+<div class="example">
+Position → Opposing Position → Examination → Understanding
+</div>
+</div>
+
+<div class="card">
+<h3>Scientific Method</h3>
+<p>Uses systematic investigation through evidence and testing.</p>
+<div class="example">
+Observation → Question → Hypothesis → Experiment → Evidence → Conclusion
+</div>
+</div>
+
+<div class="card">
+<h3>Historical Method</h3>
+<p>Examines the <strong>past</strong> using records, documents, testimonies, artifacts, and other evidence.</p>
+</div>
+
+<div class="memory">
+<strong>METHOD HACK:</strong><br><br>
+Socratic = Questions<br>
+Dialectic = Opposing ideas<br>
+Scientific = Experiment<br>
+Historical = Past
+</div>
+</section>
+
+
+<section id="philosophy">
+<h2 class="title">5. Philosophy & Reflection</h2>
+
+<div class="card">
+<h3>Philosophy</h3>
+<p>Comes from the Greek words <strong>philo</strong> (love) and <strong>sophia</strong> (wisdom).</p>
+<p>It involves questioning, reasoning, critical thinking, reflection, and the search for deeper understanding.</p>
+</div>
+
+<div class="card">
+<h3>Reflection</h3>
+<p>A deep examination of our <strong>experiences, thoughts, beliefs, decisions, and actions.</strong></p>
+
+<div class="example">
+Experience → Think → Analyze → Learn → Improve
+</div>
+</div>
+</section>
+
+
+<section id="branches">
+<h2 class="title">6. Branches of Philosophy</h2>
+
+<table>
+<tr>
+<th>Branch</th>
+<th>Main Question</th>
+<th>Focus</th>
+</tr>
+
+<tr>
+<td><strong>Ethics</strong></td>
+<td>What should I do?</td>
+<td>Right & Wrong / Morality</td>
+</tr>
+
+<tr>
+<td><strong>Epistemology</strong></td>
+<td>How do I know?</td>
+<td>Knowledge / Belief / Justification</td>
+</tr>
+
+<tr>
+<td><strong>Logic</strong></td>
+<td>Does this reasoning make sense?</td>
+<td>Arguments / Reasoning</td>
+</tr>
+</table>
+
+<div class="memory">
+<strong>EEL:</strong><br><br>
+Ethics = Morality<br>
+Epistemology = Knowledge<br>
+Logic = Reasoning
+</div>
+</section>
+
+
+<section id="memory">
+<h2 class="title">ULTIMATE MEMORY HACKS</h2>
+
+<div class="memory">
+<h3>FOT</h3>
+<p>Fact = Evidence<br>
+Opinion = Personal<br>
+Truth = Reality</p>
+</div>
+
+<div class="memory">
+<h3>SSP</h3>
+<p>Scientific = Evidence<br>
+Social = Society<br>
+Personal = Experience</p>
+</div>
+
+<div class="memory">
+<h3>AH • AI • AM • NS</h3>
+<p>Ad Hominem = Person<br>
+Ad Ignorantiam = No proof<br>
+Ad Misericordiam = Pity<br>
+Non-Sequitur = Doesn't follow</p>
+</div>
+
+<div class="memory">
+<h3>SSDH</h3>
+<p>Socratic = Questions<br>
+Scientific = Experiment<br>
+Dialectic = Opposing ideas<br>
+Historical = Past</p>
+</div>
+
+<div class="memory">
+<h3>EEL</h3>
+<p>Ethics = Morality<br>
+Epistemology = Knowledge<br>
+Logic = Reasoning</p>
+</div>
+</section>
+
+
+<section id="quiz">
+
+<h2 class="title">20-Item Philosophy Quiz</h2>
+
+<div class="quiz-info">
+<p><strong>Instructions:</strong> Choose the best answer. You cannot change your answer after selecting it.</p>
+
+<p id="questionNumber">Question 1 of 20</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+</div>
+
+<div id="quizContainer"></div>
+
+<div class="quiz-controls">
+<button class="quiz-btn" id="prevBtn" onclick="previousQuestion()" disabled>
+Previous
+</button>
+
+<button class="quiz-btn" id="nextBtn" onclick="nextQuestion()">
+Next
+</button>
+</div>
+
+<div id="result">
+<h2>QUIZ COMPLETE</h2>
+<p>Your Score</p>
+<div class="score" id="finalScore">0/20</div>
+<p id="resultMessage"></p>
+<button class="retry" onclick="restartQuiz()">TRY AGAIN</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<p>PHILOSOPHY G12 REVIEWER</p>
+<p>Study smart. Think deeper. Good luck sa exam, boiii.</p>
+</footer>
+
+
+<script>
+
+const questions = [
+
+{
+q:"Which best describes a fact?",
+a:[
+"Personal belief",
+"Statement that can be verified using evidence",
+"Personal feeling",
+"Individual preference"
+],
+c:1
+},
+
+{
+q:"Which is an example of an opinion?",
+a:[
+"Water contains hydrogen and oxygen",
+"The Earth revolves around the Sun",
+"Philosophy is the best subject",
+"There are seven days in a week"
+],
+c:2
+},
+
+{
+q:"Which domain of truth is primarily based on empirical evidence?",
+a:[
+"Personal truth",
+"Social truth",
+"Scientific truth",
+"Cultural truth"
+],
+c:2
+},
+
+{
+q:"Which is the best example of personal truth?",
+a:[
+"An individual interpretation of a personal experience",
+"A measurable laboratory result",
+"A social practice accepted by a community",
+"An event recorded in historical documents"
+],
+c:0
+},
+
+{
+q:"Which fallacy attacks the person instead of the argument?",
+a:[
+"Ad Misericordiam",
+"Ad Hominem",
+"Non-Sequitur",
+"Ad Ignorantiam"
+],
+c:1
+},
+
+{
+q:"'Nobody has proven that this claim is false, therefore it is definitely true.' What fallacy is this?",
+a:[
+"Ad Hominem",
+"Ad Misericordiam",
+"Ad Ignorantiam",
+"Non-Sequitur"
+],
+c:2
+},
+
+{
+q:"'Please give me a passing grade because I will be sad if I fail.' What fallacy is shown?",
+a:[
+"Ad Misericordiam",
+"Ad Hominem",
+"Ad Ignorantiam",
+"Non-Sequitur"
+],
+c:0
+},
+
+{
+q:"'He is good at basketball, therefore he will be a great scientist.' What fallacy is shown?",
+a:[
+"Ad Hominem",
+"Ad Ignorantiam",
+"Ad Misericordiam",
+"Non-Sequitur"
+],
+c:3
+},
+
+{
+q:"Which method primarily uses continuous questioning?",
+a:[
+"Historical Method",
+"Socratic Method",
+"Scientific Method",
+"Dialectic Method"
+],
+c:1
+},
+
+{
+q:"Which method examines opposing viewpoints or arguments?",
+a:[
+"Dialectic Method",
+"Socratic Method",
+"Historical Method",
+"Scientific Method"
+],
+c:0
+},
+
+{
+q:"Which is a simplified sequence of the Scientific Method?",
+a:[
+"Conclusion → Hypothesis → Observation → Experiment",
+"Observation → Question → Hypothesis → Experiment → Evidence → Conclusion",
+"Opinion → Conclusion → Evidence → Question",
+"Experiment → Belief → Opinion → Conclusion"
+],
+c:1
+},
+
+{
+q:"What does the Historical Method mainly examine?",
+a:[
+"Future predictions only",
+"Past events using records and evidence",
+"Personal feelings only",
+"Mathematical equations only"
+],
+c:1
+},
+
+{
+q:"What does Philosophy literally mean?",
+a:[
+"Love of Wisdom",
+"Search for Power",
+"Study of Numbers",
+"Love of Science"
+],
+c:0
+},
+
+{
+q:"What is reflection?",
+a:[
+"Copying another person's opinion",
+"Superficial remembering",
+"Deep examination of experiences, thoughts, and actions",
+"Accepting information without examination"
+],
+c:2
+},
+
+{
+q:"Which branch studies right and wrong behavior?",
+a:[
+"Logic",
+"Epistemology",
+"Ethics",
+"Aesthetics"
+],
+c:2
+},
+
+{
+q:"Which branch studies knowledge?",
+a:[
+"Ethics",
+"Epistemology",
+"Logic",
+"Aesthetics"
+],
+c:1
+},
+
+{
+q:"What is the main focus of Logic?",
+a:[
+"Moral behavior",
+"Personal experience",
+"Correct reasoning and arguments",
+"Historical records"
+],
+c:2
+},
+
+{
+q:"Which matching is correct?",
+a:[
+"Ethics — How do I know?",
+"Epistemology — What should I do?",
+"Logic — Does this reasoning make sense?",
+"Ethics — What is knowledge?"
+],
+c:2
+},
+
+{
+q:"Which best distinguishes fact from opinion?",
+a:[
+"Facts are personal while opinions are scientific",
+"Facts can be verified while opinions express personal judgment",
+"Facts and opinions are exactly the same",
+"Opinions always require experiments"
+],
+c:1
+},
+
+{
+q:"Which best demonstrates philosophical thinking?",
+a:[
+"Accept everything others say",
+"Avoid questioning",
+"Examine assumptions, use reasoning, and reflect",
+"Choose whatever opinion is most popular"
+],
+c:2
+}
+
+];
+
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+const quizContainer=document.getElementById("quizContainer");
+
+function loadQuestion(){
+
+ answered=false;
+
+ const q=questions[currentQuestion];
+
+ document.getElementById("questionNumber").textContent=
+ "Question "+(currentQuestion+1)+" of "+questions.length;
+
+ document.getElementById("progressBar").style.width=
+ ((currentQuestion+1)/questions.length*100)+"%";
+
+ quizContainer.innerHTML="";
+
+ const box=document.createElement("div");
+ box.className="card question active";
+
+ const title=document.createElement("h3");
+ title.textContent=(currentQuestion+1)+". "+q.q;
+
+ box.appendChild(title);
+
+ const options=document.createElement("div");
+ options.className="options";
+
+ q.a.forEach((answer,index)=>{
+
+  const button=document.createElement("button");
+  button.textContent=
+  String.fromCharCode(65+index)+". "+answer;
+
+  button.onclick=()=>selectAnswer(button,index,q.c);
+
+  options.appendChild(button);
+
+ });
+
+ box.appendChild(options);
+
+ const feedback=document.createElement("div");
+ feedback.className="feedback";
+ feedback.id="feedback";
+
+ box.appendChild(feedback);
+
+ quizContainer.appendChild(box);
+
+ document.getElementById("prevBtn").disabled=
+ currentQuestion===0;
+
+ document.getElementById("nextBtn").disabled=true;
+
+ document.getElementById("nextBtn").textContent=
+ currentQuestion===questions.length-1
+ ?"Finish Quiz"
+ :"Next";
+}
+
+
+function selectAnswer(button,index,correct){
+
+ if(answered)return;
+
+ answered=true;
+
+ const buttons=document.querySelectorAll(".options button");
+
+ buttons.forEach(b=>b.disabled=true);
+
+ if(index===correct){
+
+  button.classList.add("correct");
+
+  score++;
+
+  showFeedback(
+   "Correct! Nice one boiii.",
+   true
+  );
+
+ }else{
+
+  button.classList.add("wrong");
+
+  buttons[correct].classList.add("correct");
+
+  showFeedback(
+   "Not quite. The correct answer is: "+
+   questions[currentQuestion].a[correct],
+   false
+  );
+ }
+
+ document.getElementById("nextBtn").disabled=false;
+}
+
+
+function showFeedback(text,correct){
+
+ const feedback=document.getElementById("feedback");
+
+ feedback.textContent=text;
+
+ feedback.style.background=
+ correct ? "#14532d" : "#7f1d1d";
+
+ feedback.style.border=
+ correct
+ ? "1px solid #22c55e"
+ : "1px solid #ef4444";
+
+ feedback.classList.add("show");
+}
+
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ if(currentQuestion<questions.length-1){
+
+  currentQuestion++;
+
+  loadQuestion();
+
+ }else{
+
+  showResult();
+
+ }
+}
+
+
+function previousQuestion(){
+
+ if(currentQuestion>0){
+
+  currentQuestion--;
+
+  loadQuestion();
+
+ }
+}
+
+
+function showResult(){
+
+ document.getElementById("quizContainer").style.display="none";
+
+ document.querySelector(".quiz-controls").style.display="none";
+
+ document.querySelector(".quiz-info").style.display="none";
+
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("finalScore").textContent=
+ score+"/20";
+
+ let message="";
+
+ if(score===20){
+  message="PERFECT SCORE! 🔥 Boiiii philosopher ka na!";
+ }
+ else if(score>=17){
+  message="Excellent! Malakas ka na sa Philo.";
+ }
+ else if(score>=14){
+  message="Good job! Konting review pa.";
+ }
+ else if(score>=10){
+  message="Okay na, pero review ulit ng memory hacks.";
+ }
+ else{
+  message="Balik muna tayo sa reviewer boiii HAHAHA.";
+ }
+
+ document.getElementById("resultMessage").textContent=message;
+}
+
+
+function restartQuiz(){
+
+ currentQuestion=0;
+ score=0;
+
+ document.getElementById("quizContainer").style.display="block";
+
+ document.querySelector(".quiz-controls").style.display="flex";
+
+ document.querySelector(".quiz-info").style.display="block";
+
+ document.getElementById("result").style.display="none";
+
+ loadQuestion();
+
+ window.location.hash="quiz";
+}
+
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
